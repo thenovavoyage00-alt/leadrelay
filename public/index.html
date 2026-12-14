@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LeadRelay helps service agencies capture and triage project inquiries.">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+  <title>LeadRelay — Project intake</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a href="/" class="brand"><span class="mark" aria-hidden="true">↗</span>LeadRelay</a>
+      <span id="mode" class="mode" hidden></span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>From inquiry to<br><em>next step.</em></h1>
+      <p>Capture project briefs, organize leads in HubSpot, and prepare a follow-up for your team to review.</p>
+    </section>
+    <div class="workspace">
+      <section class="card intake" aria-labelledby="form-title">
+        <div class="card-head">
+          <div><h2 id="form-title">Project inquiry</h2><p id="form-help">Tell us what you’re looking to build.</p></div>
+          <button id="sample" class="secondary" type="button" hidden>Load example</button>
+        </div>
+        <form id="lead-form" aria-describedby="form-help">
+          <div class="grid">
+            <label>First name <input name="firstName" autocomplete="given-name" required maxlength="80" placeholder="Maya"></label>
+            <label>Last name <input name="lastName" autocomplete="family-name" required maxlength="80" placeholder="Shah"></label>
+            <label>Work email <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="maya@example.com"></label>
+            <label>Company <input name="company" autocomplete="organization" required maxlength="120" placeholder="Studio North"></label>
+            <label>Service <select name="service" required><option value="">Select a service</option><option>CRM setup</option><option>Workflow automation</option><option>API integration</option><option>AI integration</option><option>Other</option></select></label>
+            <label>Timeline <select name="timeline" required><option value="">Select a timeline</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Within 3 months</option><option>Exploring</option></select></label>
+            <label class="wide">Project brief <textarea name="brief" required minlength="20" maxlength="1500" rows="4" placeholder="What do you want to automate, and what tools are you using today?"></textarea></label>
+            <label class="trap" aria-hidden="true">Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <label class="consent" id="consent-label" hidden><input type="checkbox" name="consent" value="yes"> I agree to contact about this inquiry and understand the project brief will be processed using AI.</label>
+          <div class="form-end"><button class="primary" id="submit" disabled>Submit inquiry <span aria-hidden="true">→</span></button><span>All fields required</span></div>
+          <p id="status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+      <aside class="card process">
+        <h2>Inquiry workflow</h2>
+        <ol>
+          <li><span class="step" aria-hidden="true">↳</span><div><strong>Capture</strong><p>n8n receives the validated project brief.</p></div></li>
+          <li><span class="step" aria-hidden="true">◎</span><div><strong>Sync to HubSpot</strong><p>Match the lead to a CRM contact using their email.</p></div></li>
+          <li><span class="step" aria-hidden="true">✦</span><div><strong>Triage with AI</strong><p>Summarize the inquiry, flag priority, and draft a reply.</p></div></li>
+          <li><span class="step" aria-hidden="true">✓</span><div><strong>Review the draft</strong><p>A team member checks it before reaching out.</p></div></li>
+        </ol>
+        <section id="preview" aria-labelledby="preview-title" hidden>
+          <h3 id="preview-title">Sample triage</h3>
+          <p id="priority" class="priority"></p>
+          <p id="summary"></p>
+          <h4>Draft reply</h4>
+          <p id="draft"></p>
+        </section>
+      </aside>
+    </div>
+    <noscript>Enable JavaScript to submit the inquiry form.</noscript>
+  </main>
+  <footer class="shell footer">LeadRelay <span>Intake · CRM · AI triage</span></footer>
+</body>
+</html>
